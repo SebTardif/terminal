@@ -4308,7 +4308,7 @@ ITermDispatch::StringHandler AdaptDispatch::RequestSetting()
             // include it in the ID. Otherwise, we'll mistakenly respond to
             // prefixed queries that we don't actually recognise.
             const auto isParameterPrefix = ch >= L'<' && ch <= L'?';
-            const auto isParameter = ch >= L'0' && ch < L'9';
+            const auto isParameter = ch >= L'0' && ch <= L'9';
             const auto isIntermediate = ch >= L'\x20' && ch <= L'\x2f';
             if (isParameterPrefix || isIntermediate)
             {

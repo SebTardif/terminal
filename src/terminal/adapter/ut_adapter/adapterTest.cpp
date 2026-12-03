@@ -2081,6 +2081,16 @@ public:
         requestSetting(L"3,|");
         _testGetSet->ValidateInputEvent(L"\033P0$r\033\\");
 
+        // Digit 9 must count. An omitted parameter becomes item 1, so dropping
+        // a 9 makes DCS $ q 9,| ST report normal-text colors instead of an error.
+        Log::Comment(L"Requesting DECAC colors (item 9 is not a color assignment).");
+        requestSetting(L"9,|");
+        _testGetSet->ValidateInputEvent(L"\033P0$r\033\\");
+
+        Log::Comment(L"Requesting DECAC colors (item 19 is not a color assignment).");
+        requestSetting(L"19,|");
+        _testGetSet->ValidateInputEvent(L"\033P0$r\033\\");
+
         Log::Comment(L"Requesting an unsupported setting.");
         _testGetSet->PrepData();
         requestSetting(L"x");
